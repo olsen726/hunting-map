@@ -1,0 +1,1 @@
+window.APP_VERSION = "20261218-e25e1a76";

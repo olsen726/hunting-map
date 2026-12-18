@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Hunting Map</title>
+  <meta name="theme-color" content="#16211b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hunt Map">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="map" aria-label="Map"></div>
+
+  <div class="toolbar">
+    <button id="btn-layers" class="fab" aria-label="Layers" title="Layers">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8.5 12 14l10-5.5L12 3Zm-7.8 9.3L2 13.5 12 19l10-5.5-2.2-1.2L12 16.6l-7.8-4.3Z"/></svg>
+    </button>
+    <button id="btn-offline" class="fab" aria-label="Offline maps" title="Offline maps">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3h2ZM4 19h16v2H4v-2Z"/></svg>
+      <span id="offline-dot" class="dot" hidden></span>
+    </button>
+    <button id="btn-tilt" class="fab text" aria-label="Tilt map" title="Tilt map (or drag two fingers up or down)">3D</button>
+  </div>
+
+  <div id="status" class="status" hidden></div>
+  <div id="gps-readout" class="gps-readout" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- Layers sheet -->
+  <section id="sheet-layers" class="sheet" hidden aria-label="Layers">
+    <header><h2>Layers</h2><button class="close" data-close aria-label="Close">✕</button></header>
+    <div class="seg" role="radiogroup" aria-label="Base map">
+      <button data-base="satellite" class="on">Satellite</button>
+      <button data-base="topo">Topo</button>
+    </div>
+    <ul class="toggles">
+      <li><label><input type="checkbox" data-layer="relief" checked> Shaded relief (lidar)</label>
+        <div class="legend"><span>Ground shape under the trees, from 1 m laser scans. Shows once maps are downloaded.</span></div></li>
+      <li><label><input type="checkbox" data-layer="ownership" checked> Land ownership</label>
+        <div class="legend">
+          <span><i style="background:#2E8B57"></i>National Forest</span>
+          <span><i style="background:#FFD700"></i>BLM</span>
+          <span><i style="background:#1E90FF"></i>State</span>
+          <span><i style="background:#9B59B6"></i>County / city</span>
+          <span><i style="background:#8B5A2B"></i>Nat'l Park</span>
+          <span><i style="background:#FF8C00"></i>Private timber</span>
+          <span><i style="background:#E53935"></i>Private</span>
+        </div></li>
+      <li><label><input type="checkbox" data-layer="wilderness" checked> Wilderness</label>
+        <div class="legend"><span><i class="ln" style="background:#00FFFF"></i>No motorized or mechanized</span></div></li>
+      <li><label><input type="checkbox" data-layer="unit" checked> Hunt unit boundary</label></li>
+      <li><label><input type="checkbox" data-layer="roads" checked> Forest Service roads</label>
+        <div class="legend">
+          <span><i class="ln" style="background:#fff"></i>Passenger car (3–5)</span>
+          <span><i class="ln" style="background:#FFEB3B"></i>High clearance (2)</span>
+          <span><i class="ln" style="background:#9E9E9E"></i>Closed / stored (1)</span>
+          <span><i class="ln thin" style="background:#D0D0D0"></i>Unknown</span>
+        </div></li>
+      <li><label><input type="checkbox" data-layer="trails" checked> Trails</label>
+        <div class="legend">
+          <span><i class="ln" style="background:#FF8000"></i>Non-motorized</span>
+          <span><i class="ln" style="background:#C080FF"></i>Motorcycle / ATV</span>
+        </div></li>
+      <li><label><input type="checkbox" data-layer="contours" checked> Contours (40 ft)</label></li>
+      <li><label><input type="checkbox" data-layer="labels" checked> Road and trail names</label></li>
+      <li><label><input type="checkbox" data-layer="mvum"> Motor Vehicle Use Map</label>
+        <div class="legend"><span><i class="ln" style="background:#00E676"></i>Open to motor vehicles (legal source)</span></div></li>
+    </ul>
+    <p class="note">Road maintenance level is not legal open/closed status. The Motor Vehicle Use Map is the legal source.</p>
+  </section>
+
+  <!-- Offline sheet -->
+  <section id="sheet-offline" class="sheet" hidden aria-label="Offline maps">
+    <header><h2>Offline maps</h2><button class="close" data-close aria-label="Close">✕</button></header>
+    <div id="install-hint" class="callout" hidden>
+      <strong>Add this app to your Home Screen first.</strong>
+      In Safari tap <b>Share</b> → <b>Add to Home Screen</b>, then open it from the icon and download there.
+      Maps downloaded in a Safari tab are stored separately and can be cleared after about a week.
+    </div>
+    <div id="evicted" class="callout warn" hidden></div>
+    <div id="areas"></div>
+    <h3>Storage</h3>
+    <dl class="kv" id="storage-info"></dl>
+    <details class="stress">
+      <summary>Storage test</summary>
+      <p>Writes filler data until the phone refuses or the target is reached, then deletes it. Shows how much
+        this app can really store. Your downloaded maps are not touched.</p>
+      <div class="row">
+        <select id="stress-target" aria-label="Target size">
+          <option value="250">250 MB</option>
+          <option value="500">500 MB</option>
+          <option value="1000" selected>1 GB</option>
+          <option value="2000">2 GB</option>
+          <option value="4000">4 GB</option>
+        </select>
+        <button id="stress-run" class="btn">Run test</button>
+      </div>
+      <div id="stress-progress" class="progress" hidden><div></div></div>
+      <p id="stress-result" class="small"></p>
+    </details>
+    <p class="small muted" id="app-version"></p>
+  </section>
+
+  <script src="version.js"></script>
+  <script src="vendor/pmtiles/pmtiles.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

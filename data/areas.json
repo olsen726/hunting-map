@@ -1,0 +1,145 @@
+{
+  "updated": "2026-12-18T14:38:34+00:00",
+  "areas": [
+    {
+      "id": "19A",
+      "name": "Unit 19A",
+      "bounds": [
+        [
+          -116.05512686428281,
+          45.05710612249998
+        ],
+        [
+          -115.45244153482216,
+          45.48255485331225
+        ]
+      ],
+      "center": [
+        -115.75332,
+        45.28463
+      ],
+      "files": [
+        {
+          "name": "19A-base.pmtiles",
+          "kind": "base",
+          "label": "Ownership, roads, trails, wilderness, MVUM",
+          "path": "data/19A/19A-base.pmtiles",
+          "bytes": 1059504,
+          "rev": "8ae4892e4824"
+        },
+        {
+          "name": "19A-contours.pmtiles",
+          "kind": "contours",
+          "label": "Contours (40 ft)",
+          "path": "data/19A/19A-contours.pmtiles",
+          "bytes": 15468834,
+          "rev": "833e28d85da2"
+        },
+        {
+          "name": "19A-imagery-overview.pmtiles",
+          "kind": "imagery",
+          "label": "Satellite imagery, whole unit",
+          "path": "data/19A/19A-imagery-overview.pmtiles",
+          "bytes": 17190266,
+          "rev": "377d7f5e6ff2"
+        },
+        {
+          "name": "19A-imagery-detail-1.pmtiles",
+          "kind": "imageryDetail",
+          "label": "Satellite imagery, full detail, part 1 of 4",
+          "path": "data/19A/19A-imagery-detail-1.pmtiles",
+          "bytes": 67007843,
+          "rev": "4401aabca0e0"
+        },
+        {
+          "name": "19A-imagery-detail-2.pmtiles",
+          "kind": "imageryDetail",
+          "label": "Satellite imagery, full detail, part 2 of 4",
+          "path": "data/19A/19A-imagery-detail-2.pmtiles",
+          "bytes": 62167856,
+          "rev": "54d35615da92"
+        },
+        {
+          "name": "19A-imagery-detail-3.pmtiles",
+          "kind": "imageryDetail",
+          "label": "Satellite imagery, full detail, part 3 of 4",
+          "path": "data/19A/19A-imagery-detail-3.pmtiles",
+          "bytes": 60395483,
+          "rev": "339ce163930d"
+        },
+        {
+          "name": "19A-imagery-detail-4.pmtiles",
+          "kind": "imageryDetail",
+          "label": "Satellite imagery, full detail, part 4 of 4",
+          "path": "data/19A/19A-imagery-detail-4.pmtiles",
+          "bytes": 61106612,
+          "rev": "bb818ace67c3"
+        },
+        {
+          "name": "19A-topo-overview.pmtiles",
+          "kind": "topo",
+          "label": "USGS topo map",
+          "path": "data/19A/19A-topo-overview.pmtiles",
+          "bytes": 16831625,
+          "rev": "685c5400d102"
+        },
+        {
+          "name": "19A-topo-detail-1.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 1 of 3",
+          "path": "data/19A/19A-topo-detail-1.pmtiles",
+          "bytes": 50691848,
+          "rev": "68b2b6002dd0"
+        },
+        {
+          "name": "19A-topo-detail-2.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 2 of 3",
+          "path": "data/19A/19A-topo-detail-2.pmtiles",
+          "bytes": 46535997,
+          "rev": "85789fd5085c"
+        },
+        {
+          "name": "19A-topo-detail-3.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 3 of 3",
+          "path": "data/19A/19A-topo-detail-3.pmtiles",
+          "bytes": 46217359,
+          "rev": "7c28a623e1f1"
+        },
+        {
+          "name": "19A-terrain.pmtiles",
+          "kind": "terrain",
+          "label": "3D terrain",
+          "path": "data/19A/19A-terrain.pmtiles",
+          "bytes": 71412350,
+          "rev": "a608aaf3267e"
+        },
+        {
+          "name": "19A-relief-1.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 1 of 3",
+          "path": "data/19A/19A-relief-1.pmtiles",
+          "bytes": 75637034,
+          "rev": "ad85b30a7fd0"
+        },
+        {
+          "name": "19A-relief-2.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 2 of 3",
+          "path": "data/19A/19A-relief-2.pmtiles",
+          "bytes": 63024316,
+          "rev": "d8458bc05a5e"
+        },
+        {
+          "name": "19A-relief-3.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 3 of 3",
+          "path": "data/19A/19A-relief-3.pmtiles",
+          "bytes": 62643762,
+          "rev": "2096610888f2"
+        }
+      ]
+    }
+  ]
+}
