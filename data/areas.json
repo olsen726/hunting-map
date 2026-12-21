@@ -1,0 +1,1254 @@
+{
+  "updated": "2026-12-21T02:48:54+00:00",
+  "areas": [
+    {
+      "id": "19A",
+      "name": "Unit 19A",
+      "bounds": [
+        [
+          -116.05512686428281,
+          45.05710612249998
+        ],
+        [
+          -115.45244153482216,
+          45.48255485331225
+        ]
+      ],
+      "center": [
+        -115.75332,
+        45.28463
+      ],
+      "files": [
+        {
+          "name": "19A-base.pmtiles",
+          "kind": "base",
+          "label": "Ownership, roads, trails, wilderness, MVUM",
+          "path": "data/19A/19A-base.pmtiles",
+          "bytes": 1059504,
+          "rev": "8ae4892e4824"
+        },
+        {
+          "name": "19A-contours.pmtiles",
+          "kind": "contours",
+          "label": "Contours (40 ft)",
+          "path": "data/19A/19A-contours.pmtiles",
+          "bytes": 15468834,
+          "rev": "833e28d85da2"
+        },
+        {
+          "name": "19A-imagery-overview.pmtiles",
+          "kind": "imagery",
+          "label": "Satellite imagery, whole unit",
+          "path": "data/19A/19A-imagery-overview.pmtiles",
+          "bytes": 17190266,
+          "rev": "377d7f5e6ff2"
+        },
+        {
+          "name": "19A-topo-overview.pmtiles",
+          "kind": "topo",
+          "label": "USGS topo map",
+          "path": "data/19A/19A-topo-overview.pmtiles",
+          "bytes": 16831625,
+          "rev": "685c5400d102"
+        },
+        {
+          "name": "19A-topo-detail-1.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 1 of 3",
+          "path": "data/19A/19A-topo-detail-1.pmtiles",
+          "bytes": 50691848,
+          "rev": "68b2b6002dd0",
+          "bounds": [
+            -116.05513,
+            45.05711,
+            -115.82886,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-topo-detail-2.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 2 of 3",
+          "path": "data/19A/19A-topo-detail-2.pmtiles",
+          "bytes": 46535997,
+          "rev": "85789fd5085c",
+          "bounds": [
+            -115.82886,
+            45.05711,
+            -115.67505,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-topo-detail-3.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 3 of 3",
+          "path": "data/19A/19A-topo-detail-3.pmtiles",
+          "bytes": 46217359,
+          "rev": "7c28a623e1f1",
+          "bounds": [
+            -115.67505,
+            45.05711,
+            -115.45244,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-terrain.pmtiles",
+          "kind": "terrain",
+          "label": "3D terrain",
+          "path": "data/19A/19A-terrain.pmtiles",
+          "bytes": 71412350,
+          "rev": "a608aaf3267e"
+        },
+        {
+          "name": "19A-relief-1.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 1 of 3",
+          "path": "data/19A/19A-relief-1.pmtiles",
+          "bytes": 75637034,
+          "rev": "ad85b30a7fd0"
+        },
+        {
+          "name": "19A-relief-2.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 2 of 3",
+          "path": "data/19A/19A-relief-2.pmtiles",
+          "bytes": 63024316,
+          "rev": "d8458bc05a5e"
+        },
+        {
+          "name": "19A-relief-3.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 3 of 3",
+          "path": "data/19A/19A-relief-3.pmtiles",
+          "bytes": 62643762,
+          "rev": "2096610888f2"
+        },
+        {
+          "name": "19A-photos-1.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 1 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-1.pmtiles",
+          "bytes": 148161627,
+          "rev": "9580b4737053",
+          "bounds": [
+            -116.05513,
+            45.05711,
+            -115.94971,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-2.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 2 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-2.pmtiles",
+          "bytes": 259915856,
+          "rev": "3701bd34e740",
+          "bounds": [
+            -115.94971,
+            45.05711,
+            -115.90576,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-3.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 3 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-3.pmtiles",
+          "bytes": 142683898,
+          "rev": "f44eee723f45",
+          "bounds": [
+            -115.90576,
+            45.05711,
+            -115.88379,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-4.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 4 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-4.pmtiles",
+          "bytes": 135598190,
+          "rev": "502905fddf71",
+          "bounds": [
+            -115.88379,
+            45.05711,
+            -115.86182,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-5.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 5 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-5.pmtiles",
+          "bytes": 130105460,
+          "rev": "1e8d10ea44af",
+          "bounds": [
+            -115.86182,
+            45.05711,
+            -115.83984,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-6.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 6 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-6.pmtiles",
+          "bytes": 126459465,
+          "rev": "116d9c2b0090",
+          "bounds": [
+            -115.83984,
+            45.05711,
+            -115.81787,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-7.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 7 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-7.pmtiles",
+          "bytes": 129157399,
+          "rev": "b13e189c1591",
+          "bounds": [
+            -115.81787,
+            45.05711,
+            -115.7959,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-8.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 8 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-8.pmtiles",
+          "bytes": 128628770,
+          "rev": "1bbca3c17227",
+          "bounds": [
+            -115.7959,
+            45.05711,
+            -115.77393,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-9.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 9 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-9.pmtiles",
+          "bytes": 130452195,
+          "rev": "dca6c389b836",
+          "bounds": [
+            -115.77393,
+            45.05711,
+            -115.75195,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-10.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 10 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-10.pmtiles",
+          "bytes": 259372337,
+          "rev": "742d4246e8ce",
+          "bounds": [
+            -115.75195,
+            45.05711,
+            -115.70801,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-11.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 11 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-11.pmtiles",
+          "bytes": 125320391,
+          "rev": "8dfa330e4330",
+          "bounds": [
+            -115.70801,
+            45.05711,
+            -115.68604,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-12.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 12 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-12.pmtiles",
+          "bytes": 125953268,
+          "rev": "28839292005c",
+          "bounds": [
+            -115.68604,
+            45.05711,
+            -115.66406,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-13.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 13 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-13.pmtiles",
+          "bytes": 122018591,
+          "rev": "bccc1a6968db",
+          "bounds": [
+            -115.66406,
+            45.05711,
+            -115.64209,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-14.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 14 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-14.pmtiles",
+          "bytes": 109243058,
+          "rev": "369fa4c1d1cf",
+          "bounds": [
+            -115.64209,
+            45.05711,
+            -115.62012,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-15.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 15 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-15.pmtiles",
+          "bytes": 189748282,
+          "rev": "f8484e26b940",
+          "bounds": [
+            -115.62012,
+            45.05711,
+            -115.57617,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-16.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 16 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-16.pmtiles",
+          "bytes": 136393027,
+          "rev": "a0f6c7ed0ab8",
+          "bounds": [
+            -115.57617,
+            45.05711,
+            -115.53223,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-photos-17.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2025, full detail, part 17 of 17",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-photos-17.pmtiles",
+          "bytes": 102838639,
+          "rev": "cfcf6abbe271",
+          "bounds": [
+            -115.53223,
+            45.05711,
+            -115.45244,
+            45.48255
+          ]
+        },
+        {
+          "name": "19A-hunt.pmtiles",
+          "kind": "hunt",
+          "label": "Water, fire history, timber harvests, saddles",
+          "path": "data/19A/19A-hunt.pmtiles",
+          "bytes": 4254740,
+          "rev": "cc1b891c2e7a"
+        },
+        {
+          "name": "19A-slope.pmtiles",
+          "kind": "slope",
+          "label": "Slope steepness (lidar)",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-slope.pmtiles",
+          "bytes": 9625186,
+          "rev": "3c68adb1f35e"
+        },
+        {
+          "name": "19A-aspect.pmtiles",
+          "kind": "aspect",
+          "label": "North / south-facing slopes (lidar)",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/19A/19A-aspect.pmtiles",
+          "bytes": 1857253,
+          "rev": "65ff791fc631"
+        }
+      ],
+      "photoAttribution": "Aerial photos: USDA NAIP 2025"
+    },
+    {
+      "id": "NWOR",
+      "name": "Saddle Mountain & Scappoose",
+      "bounds": [
+        [
+          -124.0592525603483,
+          45.539900752923344
+        ],
+        [
+          -122.73948307797731,
+          46.30668574205428
+        ]
+      ],
+      "center": [
+        -123.36431,
+        45.94727
+      ],
+      "files": [
+        {
+          "name": "NWOR-base.pmtiles",
+          "kind": "base",
+          "label": "Ownership, roads, trails, wilderness, MVUM",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-base.pmtiles",
+          "bytes": 13401994,
+          "rev": "409acfb05702"
+        },
+        {
+          "name": "NWOR-contours.pmtiles",
+          "kind": "contours",
+          "label": "Contours (40 ft)",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-contours.pmtiles",
+          "bytes": 23984381,
+          "rev": "2332b92cfd86"
+        },
+        {
+          "name": "NWOR-imagery-overview.pmtiles",
+          "kind": "imagery",
+          "label": "Satellite imagery, whole unit",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-imagery-overview.pmtiles",
+          "bytes": 58890544,
+          "rev": "ccfba6d5326c"
+        },
+        {
+          "name": "NWOR-topo-overview.pmtiles",
+          "kind": "topo",
+          "label": "USGS topo map",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-topo-overview.pmtiles",
+          "bytes": 56657075,
+          "rev": "f8c64d7433ab"
+        },
+        {
+          "name": "NWOR-topo-detail-1.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 1 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-topo-detail-1.pmtiles",
+          "bytes": 59606612,
+          "rev": "ae1462cfebaf",
+          "bounds": [
+            -124.05925,
+            45.5399,
+            -123.84888,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-topo-detail-2.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 2 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-topo-detail-2.pmtiles",
+          "bytes": 56013789,
+          "rev": "46f7a8a16c2a",
+          "bounds": [
+            -123.84888,
+            45.5399,
+            -123.68408,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-topo-detail-3.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 3 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-topo-detail-3.pmtiles",
+          "bytes": 61514081,
+          "rev": "f04611e0c756",
+          "bounds": [
+            -123.68408,
+            45.5399,
+            -123.48633,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-topo-detail-4.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 4 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-topo-detail-4.pmtiles",
+          "bytes": 58753054,
+          "rev": "adf30b2f63b0",
+          "bounds": [
+            -123.48633,
+            45.5399,
+            -123.31055,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-topo-detail-5.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 5 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-topo-detail-5.pmtiles",
+          "bytes": 60899394,
+          "rev": "b90c158049f2",
+          "bounds": [
+            -123.31055,
+            45.5399,
+            -123.16772,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-topo-detail-6.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 6 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-topo-detail-6.pmtiles",
+          "bytes": 60063282,
+          "rev": "833915bc175c",
+          "bounds": [
+            -123.16772,
+            45.5399,
+            -123.03589,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-topo-detail-7.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 7 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-topo-detail-7.pmtiles",
+          "bytes": 55945192,
+          "rev": "4e819cccfcee",
+          "bounds": [
+            -123.03589,
+            45.5399,
+            -122.91504,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-topo-detail-8.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 8 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-topo-detail-8.pmtiles",
+          "bytes": 58251408,
+          "rev": "088c34d30385",
+          "bounds": [
+            -122.91504,
+            45.5399,
+            -122.73948,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-terrain.pmtiles",
+          "kind": "terrain",
+          "label": "3D terrain",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-terrain.pmtiles",
+          "bytes": 60526339,
+          "rev": "4c06950d18b7"
+        },
+        {
+          "name": "NWOR-relief-1.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 1 of 3",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-relief-1.pmtiles",
+          "bytes": 80894441,
+          "rev": "81f6812ef629"
+        },
+        {
+          "name": "NWOR-relief-2.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 2 of 3",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-relief-2.pmtiles",
+          "bytes": 79017566,
+          "rev": "67249bd03a27"
+        },
+        {
+          "name": "NWOR-relief-3.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 3 of 3",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-relief-3.pmtiles",
+          "bytes": 75860664,
+          "rev": "6cb55a384c4d"
+        },
+        {
+          "name": "NWOR-photos-1.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 1 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-1.pmtiles",
+          "bytes": 162580803,
+          "rev": "0719b7dcc148",
+          "bounds": [
+            -124.05925,
+            45.5399,
+            -123.88184,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-photos-2.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 2 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-2.pmtiles",
+          "bytes": 146668418,
+          "rev": "be3e981580f1",
+          "bounds": [
+            -123.88184,
+            45.5399,
+            -123.79395,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-photos-3.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 3 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-3.pmtiles",
+          "bytes": 117710999,
+          "rev": "cc924eaeef00",
+          "bounds": [
+            -123.79395,
+            45.5399,
+            -123.70605,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-photos-4.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 4 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-4.pmtiles",
+          "bytes": 165491458,
+          "rev": "ea8d74aee093",
+          "bounds": [
+            -123.70605,
+            45.5399,
+            -123.57422,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-photos-5.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 5 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-5.pmtiles",
+          "bytes": 140099021,
+          "rev": "5fdaeea61099",
+          "bounds": [
+            -123.57422,
+            45.5399,
+            -123.48633,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-photos-6.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 6 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-6.pmtiles",
+          "bytes": 114205297,
+          "rev": "151dfcb2c17e",
+          "bounds": [
+            -123.48633,
+            45.5399,
+            -123.42041,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-photos-7.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 7 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-7.pmtiles",
+          "bytes": 166544245,
+          "rev": "7ef9b2af17ff",
+          "bounds": [
+            -123.42041,
+            45.5399,
+            -123.31055,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-photos-8.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 8 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-8.pmtiles",
+          "bytes": 129305053,
+          "rev": "d3284925fcfb",
+          "bounds": [
+            -123.31055,
+            45.5399,
+            -123.24463,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-photos-9.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 9 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-9.pmtiles",
+          "bytes": 142868034,
+          "rev": "c33ca1f5bc48",
+          "bounds": [
+            -123.24463,
+            45.5399,
+            -123.17871,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-photos-10.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 10 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-10.pmtiles",
+          "bytes": 135949717,
+          "rev": "03c42dfda889",
+          "bounds": [
+            -123.17871,
+            45.5399,
+            -123.11279,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-photos-11.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 11 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-11.pmtiles",
+          "bytes": 133616305,
+          "rev": "dcd59842e4fe",
+          "bounds": [
+            -123.11279,
+            45.5399,
+            -123.04688,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-photos-12.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 12 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-12.pmtiles",
+          "bytes": 173428978,
+          "rev": "0160b96edb8d",
+          "bounds": [
+            -123.04688,
+            45.5399,
+            -122.95898,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-photos-13.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 13 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-13.pmtiles",
+          "bytes": 120178279,
+          "rev": "fd202e955f6d",
+          "bounds": [
+            -122.95898,
+            45.5399,
+            -122.89307,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-photos-14.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2023/2024, full detail, part 14 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-photos-14.pmtiles",
+          "bytes": 126800591,
+          "rev": "868b6a59258b",
+          "bounds": [
+            -122.89307,
+            45.5399,
+            -122.73948,
+            46.30669
+          ]
+        },
+        {
+          "name": "NWOR-hunt.pmtiles",
+          "kind": "hunt",
+          "label": "Water, fire history, timber harvests, saddles",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-hunt.pmtiles",
+          "bytes": 28772103,
+          "rev": "971d7f8684b7"
+        },
+        {
+          "name": "NWOR-slope.pmtiles",
+          "kind": "slope",
+          "label": "Slope steepness (lidar)",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-slope.pmtiles",
+          "bytes": 17394327,
+          "rev": "ac6db453c6a6"
+        },
+        {
+          "name": "NWOR-aspect.pmtiles",
+          "kind": "aspect",
+          "label": "North / south-facing slopes (lidar)",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/NWOR/NWOR-aspect.pmtiles",
+          "bytes": 4278134,
+          "rev": "7e84b458d044"
+        }
+      ],
+      "photoAttribution": "Aerial photos: USDA NAIP 2023/2024",
+      "attribution": "ODFW, BLM, USGS PAD-US, wilderness.net, \u00a9 OpenStreetMap contributors"
+    },
+    {
+      "id": "OR27",
+      "name": "Chetco (27)",
+      "bounds": [
+        [
+          -124.45286068005626,
+          41.98076151223001
+        ],
+        [
+          -123.31218646656244,
+          42.7330334263987
+        ]
+      ],
+      "center": [
+        -123.95062,
+        42.33233
+      ],
+      "files": [
+        {
+          "name": "OR27-base.pmtiles",
+          "kind": "base",
+          "label": "Ownership, roads, trails, wilderness, MVUM",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-base.pmtiles",
+          "bytes": 5991505,
+          "rev": "884da7a8a0d2"
+        },
+        {
+          "name": "OR27-contours.pmtiles",
+          "kind": "contours",
+          "label": "Contours (40 ft)",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-contours.pmtiles",
+          "bytes": 50337201,
+          "rev": "303d8244797f"
+        },
+        {
+          "name": "OR27-imagery-overview.pmtiles",
+          "kind": "imagery",
+          "label": "Satellite imagery, whole unit",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-imagery-overview.pmtiles",
+          "bytes": 51921031,
+          "rev": "9dc163d210fd"
+        },
+        {
+          "name": "OR27-topo-overview.pmtiles",
+          "kind": "topo",
+          "label": "USGS topo map",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-topo-overview.pmtiles",
+          "bytes": 49365262,
+          "rev": "c9777a880371"
+        },
+        {
+          "name": "OR27-topo-detail-1.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 1 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-topo-detail-1.pmtiles",
+          "bytes": 57270170,
+          "rev": "d530857368a0",
+          "bounds": [
+            -124.45286,
+            41.98076,
+            -124.24438,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-topo-detail-2.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 2 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-topo-detail-2.pmtiles",
+          "bytes": 52495194,
+          "rev": "83c887c8d97d",
+          "bounds": [
+            -124.24438,
+            41.98076,
+            -124.12354,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-topo-detail-3.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 3 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-topo-detail-3.pmtiles",
+          "bytes": 50585159,
+          "rev": "028e0a033491",
+          "bounds": [
+            -124.12354,
+            41.98076,
+            -124.02466,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-topo-detail-4.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 4 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-topo-detail-4.pmtiles",
+          "bytes": 56927989,
+          "rev": "bb9114a1fadb",
+          "bounds": [
+            -124.02466,
+            41.98076,
+            -123.92578,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-topo-detail-5.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 5 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-topo-detail-5.pmtiles",
+          "bytes": 53188129,
+          "rev": "c48976d9f8a6",
+          "bounds": [
+            -123.92578,
+            41.98076,
+            -123.83789,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-topo-detail-6.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 6 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-topo-detail-6.pmtiles",
+          "bytes": 52520258,
+          "rev": "945310c0011c",
+          "bounds": [
+            -123.83789,
+            41.98076,
+            -123.75,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-topo-detail-7.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 7 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-topo-detail-7.pmtiles",
+          "bytes": 55689941,
+          "rev": "e84b75fe8416",
+          "bounds": [
+            -123.75,
+            41.98076,
+            -123.64014,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-topo-detail-8.pmtiles",
+          "kind": "topoDetail",
+          "label": "USGS topo map, full detail, part 8 of 8",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-topo-detail-8.pmtiles",
+          "bytes": 49366343,
+          "rev": "8004daceca6b",
+          "bounds": [
+            -123.64014,
+            41.98076,
+            -123.31219,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-terrain.pmtiles",
+          "kind": "terrain",
+          "label": "3D terrain",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-terrain.pmtiles",
+          "bytes": 162749866,
+          "rev": "d7ccee605cc3"
+        },
+        {
+          "name": "OR27-relief-1.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 1 of 6",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-relief-1.pmtiles",
+          "bytes": 94184887,
+          "rev": "739fa780cd49"
+        },
+        {
+          "name": "OR27-relief-2.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 2 of 6",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-relief-2.pmtiles",
+          "bytes": 92839045,
+          "rev": "9757c7ceebd9"
+        },
+        {
+          "name": "OR27-relief-3.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 3 of 6",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-relief-3.pmtiles",
+          "bytes": 92084292,
+          "rev": "b873b49539b1"
+        },
+        {
+          "name": "OR27-relief-4.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 4 of 6",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-relief-4.pmtiles",
+          "bytes": 90968798,
+          "rev": "1b4604a6f7c6"
+        },
+        {
+          "name": "OR27-relief-5.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 5 of 6",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-relief-5.pmtiles",
+          "bytes": 84237491,
+          "rev": "a66d669aa6fa"
+        },
+        {
+          "name": "OR27-relief-6.pmtiles",
+          "kind": "relief",
+          "label": "Shaded relief (lidar), part 6 of 6",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-relief-6.pmtiles",
+          "bytes": 76202422,
+          "rev": "52e05b2cf3dc"
+        },
+        {
+          "name": "OR27-photos-1.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 1 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-1.pmtiles",
+          "bytes": 166074704,
+          "rev": "d0528cdf668a",
+          "bounds": [
+            -124.45286,
+            41.98076,
+            -124.29932,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-photos-2.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 2 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-2.pmtiles",
+          "bytes": 130349946,
+          "rev": "d5e509aa37e8",
+          "bounds": [
+            -124.29932,
+            41.98076,
+            -124.2334,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-photos-3.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 3 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-3.pmtiles",
+          "bytes": 179889311,
+          "rev": "c3ce1fa822e1",
+          "bounds": [
+            -124.2334,
+            41.98076,
+            -124.14551,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-photos-4.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 4 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-4.pmtiles",
+          "bytes": 149694379,
+          "rev": "38d903fef72e",
+          "bounds": [
+            -124.14551,
+            41.98076,
+            -124.07959,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-photos-5.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 5 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-5.pmtiles",
+          "bytes": 117786659,
+          "rev": "517862f1fae9",
+          "bounds": [
+            -124.07959,
+            41.98076,
+            -124.03564,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-photos-6.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 6 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-6.pmtiles",
+          "bytes": 180871847,
+          "rev": "d624e570c189",
+          "bounds": [
+            -124.03564,
+            41.98076,
+            -123.96973,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-photos-7.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 7 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-7.pmtiles",
+          "bytes": 121564470,
+          "rev": "4075adbbf1bf",
+          "bounds": [
+            -123.96973,
+            41.98076,
+            -123.92578,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-photos-8.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 8 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-8.pmtiles",
+          "bytes": 126893589,
+          "rev": "65f20d140c2b",
+          "bounds": [
+            -123.92578,
+            41.98076,
+            -123.88184,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-photos-9.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 9 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-9.pmtiles",
+          "bytes": 131577351,
+          "rev": "c78545f0ea78",
+          "bounds": [
+            -123.88184,
+            41.98076,
+            -123.83789,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-photos-10.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 10 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-10.pmtiles",
+          "bytes": 192893877,
+          "rev": "2df84d200b82",
+          "bounds": [
+            -123.83789,
+            41.98076,
+            -123.77197,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-photos-11.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 11 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-11.pmtiles",
+          "bytes": 117984110,
+          "rev": "7fbcbf01187f",
+          "bounds": [
+            -123.77197,
+            41.98076,
+            -123.72803,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-photos-12.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 12 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-12.pmtiles",
+          "bytes": 159184884,
+          "rev": "ba8183edd9ed",
+          "bounds": [
+            -123.72803,
+            41.98076,
+            -123.66211,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-photos-13.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 13 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-13.pmtiles",
+          "bytes": 121555883,
+          "rev": "5f78f5dc45a1",
+          "bounds": [
+            -123.66211,
+            41.98076,
+            -123.59619,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-photos-14.pmtiles",
+          "kind": "photos",
+          "label": "Aerial photos 2024, full detail, part 14 of 14",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-photos-14.pmtiles",
+          "bytes": 130685092,
+          "rev": "4eda938b713e",
+          "bounds": [
+            -123.59619,
+            41.98076,
+            -123.31219,
+            42.73303
+          ]
+        },
+        {
+          "name": "OR27-hunt.pmtiles",
+          "kind": "hunt",
+          "label": "Water, fire history, timber harvests, saddles",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-hunt.pmtiles",
+          "bytes": 21456107,
+          "rev": "d44877b1eb8a"
+        },
+        {
+          "name": "OR27-slope.pmtiles",
+          "kind": "slope",
+          "label": "Slope steepness (lidar)",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-slope.pmtiles",
+          "bytes": 31995461,
+          "rev": "6f7ed7b53288"
+        },
+        {
+          "name": "OR27-aspect.pmtiles",
+          "kind": "aspect",
+          "label": "North / south-facing slopes (lidar)",
+          "path": "https://pub-e937612c1f844f5085210c9278955c36.r2.dev/OR27/OR27-aspect.pmtiles",
+          "bytes": 5903035,
+          "rev": "8ef033a5d997"
+        }
+      ],
+      "photoAttribution": "Aerial photos: USDA NAIP 2024",
+      "attribution": "ODFW, BLM, USGS PAD-US, wilderness.net, \u00a9 OpenStreetMap contributors"
+    }
+  ]
+}

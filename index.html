@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Hunting Map</title>
+  <meta name="theme-color" content="#16211b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hunt Map">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="map" aria-label="Map"></div>
+
+  <div class="toolbar">
+    <button id="btn-layers" class="fab" aria-label="Layers" title="Layers">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8.5 12 14l10-5.5L12 3Zm-7.8 9.3L2 13.5 12 19l10-5.5-2.2-1.2L12 16.6l-7.8-4.3Z"/></svg>
+    </button>
+    <button id="btn-offline" class="fab" aria-label="Offline maps" title="Offline maps">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3h2ZM4 19h16v2H4v-2Z"/></svg>
+      <span id="offline-dot" class="dot" hidden></span>
+    </button>
+    <button id="btn-marks" class="fab" aria-label="Pins and tracks" title="Pins and tracks">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+    </button>
+    <button id="btn-measure" class="fab" aria-label="Measure distance and area" title="Measure distance and area">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.6 17.6 3 21 6.4 6.4 21 3 17.6Zm3.4.6 1.1 1.1L19.3 7.5l-1.1-1.1-1.3 1.3 1 1-1 1-1-1-1.2 1.2 1.6 1.6-1 1-1.6-1.6-1.2 1.2 1 1-1 1-1-1-1.2 1.2 1.6 1.6-1 1-1.6-1.6-1.4 1.4Z"/></svg>
+    </button>
+    <button id="btn-search" class="fab" aria-label="Go to coordinates" title="Go to coordinates or a pin">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
+    </button>
+    <button id="btn-sun" class="fab" aria-label="Shooting light and wind" title="Shooting light and wind">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm-1-6h2v4h-2V1Zm0 18h2v4h-2v-4ZM1 11h4v2H1v-2Zm18 0h4v2h-4v-2ZM4.2 5.6l1.4-1.4 2.8 2.8L7 8.4 4.2 5.6Zm12.4 12.4 1.4-1.4 2.8 2.8-1.4 1.4-2.8-2.8Zm1.4-13.8 1.4 1.4L16.6 8.4 15.2 7 18 4.2ZM5.6 18l2.8-2.8 1.4 1.4-2.8 2.8L5.6 18Z"/></svg>
+    </button>
+    <button id="btn-night" class="fab" aria-label="Night mode" title="Night mode: dim red screen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2.5A9.5 9.5 0 1 0 21.5 17 8 8 0 0 1 14.5 2.5Z"/></svg>
+    </button>
+    <button id="btn-tilt" class="fab text" aria-label="Tilt map" title="Tilt map (or drag two fingers up or down)">3D</button>
+  </div>
+
+  <form id="search-form" class="search-bar" autocomplete="off">
+    <div id="search-bar" class="search-inner" hidden>
+      <input id="search-input" type="text" inputmode="text" aria-label="Coordinates or pin name"
+        placeholder="45.27, -115.75 · 11T 600123 5013456 · pin name">
+      <button class="btn" type="submit">Go</button>
+      <button id="search-close" class="close" type="button" aria-label="Close search">✕</button>
+      <p id="search-msg" class="small"></p>
+    </div>
+  </form>
+
+  <div id="measure-bar" class="tool-bar" hidden>
+    <span id="measure-read">Tap the map to add points.</span>
+    <div class="row">
+      <button id="measure-undo" class="btn secondary">Undo</button>
+      <button id="measure-profile" class="btn secondary">Profile</button>
+      <button id="measure-save" class="btn secondary">Save route</button>
+      <button id="measure-done" class="btn">Done</button>
+    </div>
+  </div>
+
+  <div id="view-bar" class="tool-bar" hidden>
+    <span id="view-read"></span>
+    <div class="row">
+      <button class="btn secondary" data-view-radius="1">1 mi</button>
+      <button class="btn secondary" data-view-radius="2">2 mi</button>
+      <button class="btn secondary" data-view-radius="3">3 mi</button>
+      <button id="view-clear" class="btn">Clear</button>
+    </div>
+  </div>
+
+  <div id="recent-bar" class="tool-bar" hidden>
+    <span id="recent-read"></span>
+    <div class="row">
+      <button id="recent-newer" class="btn secondary">◀ Newer</button>
+      <button id="recent-older" class="btn secondary">Older ▶</button>
+      <button id="recent-close" class="btn">Close</button>
+    </div>
+  </div>
+
+  <div id="route-bar" class="tool-bar" hidden>
+    <span id="route-read"></span>
+    <div class="row">
+      <button id="route-profile" class="btn secondary" data-route-act>Profile</button>
+      <button id="route-save" class="btn secondary" data-route-act>Save route</button>
+      <button id="route-close" class="btn">Close</button>
+    </div>
+  </div>
+
+  <div id="nav-bar" class="tool-bar nav-bar" hidden>
+    <div class="nav-top">
+      <svg id="nav-arrow" class="nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 21 12 16.5 4 21 12 2Z"/></svg>
+      <div class="nav-text"><span class="small muted">To</span> <strong id="nav-name"></strong><br><span id="nav-read"></span></div>
+    </div>
+    <span id="nav-note" class="small muted"></span>
+    <div class="row">
+      <button id="nav-fit" class="btn secondary">Show both</button>
+      <button id="nav-stop" class="btn">Stop</button>
+    </div>
+  </div>
+
+  <div id="pick-frame" class="pick-frame" hidden aria-hidden="true"></div>
+  <div id="pick-bar" class="tool-bar" hidden>
+    <strong>Move and zoom the map so the frame covers where you'll hunt.</strong>
+    <span id="pick-read"></span>
+    <span class="small muted">Orange outline: strips to download · green: already on this phone</span>
+    <div class="row">
+      <button id="pick-cancel" class="btn secondary">Cancel</button>
+      <button id="pick-go" class="btn">Download this area</button>
+    </div>
+  </div>
+
+  <section id="profile" class="profile" hidden aria-label="Elevation profile">
+    <header><strong id="profile-title"></strong><button id="profile-close" class="close" aria-label="Close profile">✕</button></header>
+    <div id="profile-stats" class="small"></div>
+    <div id="profile-chart"></div>
+    <div class="small muted">Drag along the chart to see the spot on the map. Ground heights from the lidar.</div>
+  </section>
+
+  <div id="crosshair" class="crosshair" hidden></div>
+  <div id="place-bar" class="place-bar" hidden>
+    <span>Move the map to put the cross on the spot</span>
+    <div class="row"><button id="place-ok" class="btn">Pin here</button><button id="place-cancel" class="btn secondary">Cancel</button></div>
+  </div>
+
+  <div id="status" class="status" hidden></div>
+  <div id="gps-readout" class="gps-readout" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+  <!-- night mode: brightness into the red channel only -->
+  <svg class="night-defs" aria-hidden="true"><filter id="night-red" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0.2 0.42 0.08 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter></svg>
+  <!-- Layers sheet -->
+  <section id="sheet-layers" class="sheet" hidden aria-label="Layers">
+    <header><h2>Layers</h2><button class="close" data-close aria-label="Close">✕</button></header>
+    <div class="seg" role="radiogroup" aria-label="Base map">
+      <button data-base="satellite" class="on">Satellite</button>
+      <button data-base="topo">Topo</button>
+    </div>
+    <div class="row"><button id="recent-open" class="btn secondary">Recent satellite view (needs signal)</button></div>
+    <p class="small muted">Satellite images from the last 6 weeks (NASA Landsat and Sentinel-2, 30 m): this fall's
+      new clearcuts, fresh burns and snow line. Coarser than the aerial photos, and often cloudy.</p>
+    <ul class="toggles">
+      <li><label><input type="checkbox" data-layer="relief" checked> Shaded relief (lidar)</label>
+        <div class="legend"><span>Ground shape under the trees, from 1 m laser scans. Shows once maps are downloaded.</span></div></li>
+      <li><label><input type="checkbox" data-layer="slope"> Slope steepness (lidar)</label>
+        <div class="legend">
+          <span><i style="background:rgb(170,255,120)"></i>Flats and benches, under 10°</span>
+          <span><i style="background:rgb(255,225,0)"></i>Steep 25–35°</span>
+          <span><i style="background:rgb(255,120,0)"></i>Very steep 35–45°</span>
+          <span><i style="background:rgb(225,0,0)"></i>Cliffy 45°+</span>
+        </div></li>
+      <li><label><input type="checkbox" data-layer="aspect"> North / south-facing slopes</label>
+        <div class="legend">
+          <span><i style="background:rgb(40,110,255)"></i>North-facing: shade, timber, snow stays</span>
+          <span><i style="background:rgb(255,150,30)"></i>South-facing: sun, open feed, melts first</span>
+        </div></li>
+      <li><label><input type="checkbox" data-layer="saddles"> Saddles</label>
+        <div class="legend"><span><i style="background:#fff;border:2px solid #6A1B9A;border-radius:50%;width:12px;height:12px"></i>Low points on ridges between drainages: likely crossings. Zoom in to see them.</span></div></li>
+      <li><label><input type="checkbox" data-layer="water" checked> Water</label>
+        <div class="legend">
+          <span><i class="ln" style="background:#29B6F6"></i>Year-round stream</span>
+          <span><i class="ln thin" style="background:#29B6F6"></i>Seasonal (dashed)</span>
+          <span><i style="background:#29B6F6"></i>Lake / pond</span>
+          <span><i style="background:#4DD0C1"></i>Marsh</span>
+          <span><i style="background:#00E5FF;border-radius:50%;width:10px"></i>Spring</span>
+        </div></li>
+      <li><label><input type="checkbox" data-layer="fires"> Fire history (1985 on)</label>
+        <div class="legend" id="legend-fires"></div></li>
+      <li><label><input type="checkbox" data-layer="harvests"> Timber harvests</label>
+        <div class="legend" id="legend-harvests"></div>
+        <div class="legend"><span>Forest Service land only. Logging on private land isn't recorded here; the 2025 photos show it.</span></div></li>
+      <li><label><input type="checkbox" data-layer="loss"> Recent clearcuts (satellite)</label>
+        <div class="legend" id="legend-loss"></div>
+        <div class="legend"><span>Tree loss on any land since 2001, from Landsat: clearcuts, fires and blowdown.
+          Patches of 3 acres or more. Zoom in for the year.</span></div></li>
+      <li><label><input type="checkbox" data-layer="elk"> Likely elk spots (scouting guide)</label>
+        <div class="legend">
+          <span><i style="background:rgba(0,137,123,.75)"></i>Bedding: north/east slopes and benches in cover, away from roads, near feed and water</span>
+          <span><i style="background:rgba(192,202,51,.75)"></i>Feeding: openings from clearcuts and burns 3–20 years old, away from roads</span>
+        </div>
+        <div class="legend"><span>A computer guess from terrain, roads, water and satellite tree loss. It can't see natural
+          meadows, forage quality or this year's elk; use it to pick places to scout.</span></div></li>
+      <li><label><input type="checkbox" data-layer="remote"> Hike-in zones</label>
+        <div class="legend">
+          <span><i style="background:rgba(234,128,252,.5)"></i>½ to 1 mile from an open road</span>
+          <span><i style="background:rgba(213,0,249,.7)"></i>Over 1 mile from an open road</span>
+        </div>
+        <div class="legend"><span>Where pressured animals go. Gates missing from the map can make a zone wrong.</span></div></li>
+      <li><label><input type="checkbox" data-layer="tma" checked> Travel Management Areas (Oregon)</label>
+        <div class="legend"><span><i class="ln" style="background:#00E676"></i>Hunting-season road limits: open roads only. Tap for details.</span></div></li>
+      <li><label><input type="checkbox" data-layer="places" checked> Place names</label>
+        <div class="legend"><span>Peaks, ridges, gaps, flats and towns from USGS.</span></div></li>
+      <li><label><input type="checkbox" data-layer="ownership" checked> Land ownership</label>
+        <div class="legend">
+          <span><i style="background:#2E8B57"></i>National Forest</span>
+          <span><i style="background:#FFD700"></i>BLM</span>
+          <span><i style="background:#1E90FF"></i>State</span>
+          <span><i style="background:#9B59B6"></i>County / city</span>
+          <span><i style="background:#8B5A2B"></i>Nat'l Park</span>
+          <span><i style="background:#FF8C00"></i>Private timber</span>
+          <span><i style="background:#E53935"></i>Private</span>
+        </div></li>
+      <li><label><input type="checkbox" data-layer="parcels" checked> Private landowners</label>
+        <div class="legend"><span><i class="ln" style="background:#FFF59D"></i>Parcel lines from zoom 12, owner names from zoom 14. Tap a parcel for owner and acres. From county assessors; not a survey.</span></div></li>
+      <li><label><input type="checkbox" data-layer="wilderness" checked> Wilderness</label>
+        <div class="legend"><span><i class="ln" style="background:#00FFFF"></i>No motorized or mechanized</span></div></li>
+      <li><label><input type="checkbox" data-layer="unit" checked> Hunt unit boundary</label></li>
+      <li><label><input type="checkbox" data-layer="roads" checked> Roads</label>
+        <div class="legend">
+          <span><i class="ln" style="background:#fff"></i>Passenger car (FS 3–5) / main road</span>
+          <span><i class="ln" style="background:#FFEB3B"></i>High clearance (FS 2) / forest road</span>
+          <span><i class="ln" style="background:#9E9E9E"></i>Closed (FS 1) / gated, private or rough</span>
+          <span><i class="ln thin" style="background:#D0D0D0"></i>Unknown</span>
+        </div>
+        <div class="small muted">Idaho: Forest Service roads. Oregon: OpenStreetMap (tap a road for gates and access).</div></li>
+      <li><label><input type="checkbox" data-layer="trails" checked> Trails</label>
+        <div class="legend">
+          <span><i class="ln" style="background:#FF8000"></i>Non-motorized</span>
+          <span><i class="ln" style="background:#C080FF"></i>Motorcycle / ATV</span>
+        </div></li>
+      <li><label><input type="checkbox" data-layer="contours" checked> Contours (40 ft)</label></li>
+      <li><label><input type="checkbox" data-layer="labels" checked> Road and trail names</label></li>
+      <li><label><input type="checkbox" data-layer="mvum"> Motor Vehicle Use Map</label>
+        <div class="legend"><span><i class="ln" style="background:#00E676"></i>Open to motor vehicles (legal source)</span></div></li>
+    </ul>
+    <p class="note">Road maintenance level is not legal open/closed status. The Motor Vehicle Use Map is the legal source.</p>
+  </section>
+
+  <!-- Pins and tracks sheet -->
+  <section id="sheet-marks" class="sheet" hidden aria-label="Pins and tracks">
+    <header><h2>Pins &amp; tracks</h2><button class="close" data-close aria-label="Close">✕</button></header>
+    <div id="pin-editor" class="editor" hidden>
+      <h3>Edit pin</h3>
+      <input id="pin-name" type="text" aria-label="Pin name" maxlength="60">
+      <select id="pin-kind" aria-label="Pin type"></select>
+      <textarea id="pin-notes" rows="3" placeholder="Notes" aria-label="Notes"></textarea>
+      <p class="small" id="pin-where"></p>
+      <div class="row"><button id="pin-save" class="btn">Save</button><button id="pin-cancel" class="btn secondary">Close</button>
+        <button id="pin-delete" class="btn secondary danger-text">Delete</button></div>
+    </div>
+    <div id="share-box" class="editor share-box" hidden>
+      <h3 id="share-title"></h3>
+      <div id="share-qr" class="share-qr"></div>
+      <p id="share-msg" class="small"></p>
+      <div class="row"><button id="share-send" class="btn">Send link</button><button id="share-close" class="btn secondary">Close</button></div>
+    </div>
+    <div class="row">
+      <button id="pin-center" class="btn">Pin a spot on the map</button>
+      <button id="pin-gps" class="btn secondary">Pin my location</button>
+    </div>
+    <h3>Truck</h3>
+    <div class="row">
+      <button id="truck-btn" class="btn">Back to truck</button>
+      <button id="truck-pin" class="btn secondary">Pin truck here</button>
+    </div>
+    <p class="small">Pin the truck where you park. Back to truck points the way to your latest truck pin, with the
+      distance and climb. Works without signal.</p>
+    <h3>Record a track</h3>
+    <div class="row"><button id="rec-btn" class="btn">Start recording</button></div>
+    <p id="rec-stats" class="small"></p>
+    <p class="small">Keep the app open: the phone stops sending GPS to the app when the screen locks. The app keeps the
+      screen on while recording where the phone allows it.</p>
+    <h3>Pins</h3>
+    <ul id="pin-list" class="marks-list"></ul>
+    <h3>Tracks</h3>
+    <ul id="track-list" class="marks-list"></ul>
+    <h3>Backup and sharing</h3>
+    <div class="row">
+      <button id="share-all" class="btn secondary">Share pins (QR / link)</button>
+      <button id="gpx-export" class="btn secondary">Export GPX</button>
+      <label class="btn secondary">Import GPX<input id="gpx-import" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden></label>
+    </div>
+    <p class="small">Pins and tracks are kept on this phone only. Export now and then as a backup. GPX files open in
+      onX, Gaia GPS, CalTopo and Google Earth.</p>
+  </section>
+
+  <!-- Sun and wind sheet -->
+  <section id="sheet-sun" class="sheet" hidden aria-label="Shooting light and wind">
+    <header><h2>Shooting light &amp; wind</h2><button class="close" data-close aria-label="Close">✕</button></header>
+    <p class="small muted" id="sun-where"></p>
+    <h3>Legal shooting hours</h3>
+    <table id="sun-table" class="sun-table"></table>
+    <p class="small">A half hour before sunrise to a half hour after sunset (Oregon and Idaho big game). Check this
+      year's regulations for your hunt.</p>
+    <h3>Wind</h3>
+    <p class="small muted" id="wind-note"></p>
+    <table id="wind-table" class="sun-table wind"></table>
+    <p class="small">The forecast is for open ground; wind in timber and draws swirls.</p>
+    <h3>Thermals today</h3>
+    <p class="small" id="thermals"></p>
+    <h3>Moon</h3>
+    <p class="small muted" id="moon-note"></p>
+    <table id="moon-table" class="sun-table"></table>
+    <p class="small">Overhead is when the moon is highest. Many hunters watch for more daytime movement around
+      moon overhead and underfoot, and less after bright full-moon nights.</p>
+    <p class="small muted">The forecast request sends the map's position (to 0.001°) to Open-Meteo.</p>
+  </section>
+
+  <!-- Offline sheet -->
+  <section id="sheet-offline" class="sheet" hidden aria-label="Offline maps">
+    <header><h2>Offline maps</h2><button class="close" data-close aria-label="Close">✕</button></header>
+    <div id="install-hint" class="callout" hidden>
+      <strong>Add this app to your Home Screen first.</strong>
+      In Safari tap <b>Share</b> → <b>Add to Home Screen</b>, then open it from the icon and download there.
+      Maps downloaded in a Safari tab are stored separately and can be cleared after about a week.
+    </div>
+    <div id="evicted" class="callout warn" hidden></div>
+    <div id="areas"></div>
+    <h3>Storage</h3>
+    <dl class="kv" id="storage-info"></dl>
+    <details class="stress">
+      <summary>Storage test</summary>
+      <p>Writes filler data until the phone refuses or the target is reached, then deletes it. Shows how much
+        this app can really store. Your downloaded maps are not touched.</p>
+      <div class="row">
+        <select id="stress-target" aria-label="Target size">
+          <option value="250">250 MB</option>
+          <option value="500">500 MB</option>
+          <option value="1000" selected>1 GB</option>
+          <option value="2000">2 GB</option>
+          <option value="4000">4 GB</option>
+        </select>
+        <button id="stress-run" class="btn">Run test</button>
+      </div>
+      <div id="stress-progress" class="progress" hidden><div></div></div>
+      <p id="stress-result" class="small"></p>
+    </details>
+    <p class="small muted" id="app-version"></p>
+  </section>
+
+  <script src="version.js"></script>
+  <script src="vendor/pmtiles/pmtiles.js"></script>
+  <script src="vendor/qrcode/qrcode.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

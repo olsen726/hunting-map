@@ -1,0 +1,16 @@
+{
+  "name": "Hunting Map",
+  "short_name": "Hunt Map",
+  "description": "Offline hunting map: land ownership, roads, trails, wilderness, contours and GPS.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#16211b",
+  "theme_color": "#16211b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
